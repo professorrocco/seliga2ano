@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Se Liga · Informática Empresarial · 2º ADM · A apresentação da empresa</title>
+<style>
+:root{--bg:#0f0f24;--card:#1c1c3a;--ink:#f4f4ff;--mut:#c9c9e6;--pink:#ff5fa8;--cyan:#3be8ff;--yel:#ffd84d;--grn:#5dff9d;--line:#3a3a66}
+*{box-sizing:border-box}html{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+a{color:var(--cyan)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#0b0b1c;border-bottom:2px solid var(--pink)}
+.top b{font-size:1rem;letter-spacing:.02em}
+.btn,.home{font:inherit;font-size:.95rem;font-weight:700;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--yel);color:#141414}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.hero h1{margin:.2em 0;font-size:2rem;color:var(--yel)}
+.kicker{margin:0;color:var(--cyan);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+h2{font-size:1.6rem;margin:.3em 0;color:var(--yel)}h3{font-size:1.2rem;margin:1.4em 0 .4em;color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mcard{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--ink);background:linear-gradient(160deg,#25254d,#1a1a35);border:2px solid var(--cyan);border-radius:16px;padding:18px;cursor:pointer}
+.mcard:hover,.mcard:focus-visible{border-color:var(--yel);outline:none;transform:translateY(-2px)}
+.mcard .ic{font-size:2.2rem}.mcard b{font-size:1.25rem;color:var(--yel)}.mcard span{color:var(--mut)}
+.say{float:right;font:inherit;font-size:.85rem;background:transparent;color:var(--cyan);border:1px solid var(--cyan);border-radius:999px;padding:4px 12px;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}figcaption{font-size:.85rem;color:var(--mut);margin-top:6px}
+.steps{list-style:none;padding:0;margin:0}
+.st{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cyan);border-radius:12px;padding:12px 14px;margin:10px 0}
+.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:700}
+.chk input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:#5dff9d}
+.st:has(input:checked){border-left-color:var(--grn);opacity:.85}
+.sb{margin-left:36px}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;background:#33335e;color:var(--cyan);border-radius:6px;padding:1px 6px;vertical-align:middle;margin-right:4px}
+code{background:#2a2a52;color:#ffe9a8;border-radius:5px;padding:1px 5px;font-size:.9em;font-family:ui-monospace,Consolas,monospace}
+.code{position:relative;margin:10px 0}
+pre{background:#090916;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:.8rem;line-height:1.45;margin:6px 0}
+pre code{background:none;color:#e8e8ff;padding:0}
+.cp{font:inherit;font-size:.85rem;font-weight:700;background:var(--grn);color:#0c2414;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+.lv{border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--card);border:2px solid}
+.lv1{border-color:#5dff9d}.lv2{border-color:#3be8ff}.lv3{border-color:#ff5fa8}
+.lv h4{margin:.2em 0 .4em;font-size:1.05rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.badge{background:var(--yel);color:#141414;border-radius:8px;padding:2px 8px;font-size:.85rem}
+.pts{margin-left:auto;color:var(--yel);font-size:.9rem}
+.lv ul,.deliver ol,.paper ol,.rules ul{padding-left:1.2em;margin:.3em 0}.lv li,.paper li{margin:.35em 0}
+.hint{margin-top:10px;background:#141432;border:2px solid var(--yel);border-radius:12px;padding:10px 12px}
+.hint summary{cursor:pointer;font-weight:800;color:var(--yel);font-size:1.02rem;min-height:32px}
+.tip{color:var(--mut);font-size:.9rem}
+.warn{background:#3a1630;border-left:5px solid var(--pink);border-radius:8px;padding:8px 12px;font-size:.92rem}
+.paper{border:2px dashed var(--yel)}
+.ponly{display:none}
+table.sheet{border-collapse:collapse;width:100%;font-size:.85rem;background:#fff;color:#111;border-radius:8px;overflow:hidden}
+.sheet th{background:#e8eaed;color:#333;font-weight:600;padding:4px 6px;border:1px solid #c6c6c6;font-size:.75rem}
+.sheet td{border:1px solid #d0d0d0;padding:4px 8px}.sheet td.f{color:#0b57d0;font-family:ui-monospace,Consolas,monospace}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.sheet{min-width:420px}
+.car{margin-top:10px}.vp{overflow:hidden;border-radius:12px;background:#10102a;border:1px solid var(--line);touch-action:pan-y}
+.track{display:flex;transition:transform .35s ease}
+.sl{flex:0 0 100%;min-width:0;padding:14px 16px;min-height:150px}
+.sln{margin:0 0 6px;color:var(--cyan);font-size:.85rem}.sln b{color:var(--yel);font-size:1rem}
+.nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.arw{font:inherit;font-size:1.1rem;width:48px;height:44px;border-radius:12px;border:2px solid var(--yel);background:#24244a;color:var(--yel);cursor:pointer}
+.arw:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--yel);background:transparent;padding:0;cursor:pointer}
+.dot[aria-current="true"]{background:var(--yel)}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--grn);color:#0c2414;font-weight:700;padding:10px 16px;border-radius:10px;display:none;z-index:9}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px}
+@media (max-width:520px){html{font-size:17px}.sb{margin-left:0}.hero h1{font-size:1.6rem}}
+@media print{
+ body{background:#fff;color:#000;font-size:13pt}
+ #printarea{display:none}
+ body.printing > *:not(#printarea){display:none!important}
+ body.printing #printarea{display:block}
+ #printarea .paper{border:0;background:#fff;color:#000;margin:0;padding:0}
+ #printarea .ponly{display:block;margin-bottom:12pt}
+ #printarea .print{display:none}
+ #printarea code{background:none;color:#000;border:1px solid #999}
+ #printarea .tag{background:none;color:#000;border:1px solid #000}
+ #printarea li{margin:8pt 0}
+}
+#printarea{display:none}
+
+.leg{display:flex;flex-wrap:wrap;gap:8px}.k{display:inline-block;border-radius:8px;padding:3px 10px;font-size:.85rem;font-weight:700}
+.k.k1,tr.k1 td:first-child{background:#cfe3ff;color:#0b2a55}.k.k2,tr.k2 td:first-child{background:#fff1b8;color:#4a3a00}.k.k3,tr.k3 td:first-child{background:#ffd6d6;color:#5c0b0b}
+table.map{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--card)}
+.map th{background:#2a2a52;color:var(--yel);text-align:left;padding:6px 8px}
+.map td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.map td:first-child{font-weight:800;border-radius:4px;width:30%}
+.map td:last-child{color:var(--mut);width:18%}
+
+.hint.ent{border-color:var(--cyan)}.hint.ent summary{color:var(--cyan)}
+.sd .shb{display:inline-block;background:#c2e7ff;color:#001d35;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem}
+.dlg{margin-top:10px;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:10px 12px;max-width:360px;font-size:.85rem;color:#1d1d1d}
+.dlg .row{margin:6px 0;padding:6px 8px;border-radius:6px;background:#f1f3f4}.dlg .row.ok{background:#e6f4ea}
+.role{float:right;color:#0b57d0}
+.btns2{display:flex;justify-content:space-between;margin-top:8px}
+.cp2{border:1px solid #747775;border-radius:999px;padding:4px 12px;color:#0b57d0;font-weight:700}
+.done{background:#0b57d0;color:#fff;border-radius:999px;padding:4px 14px;font-weight:700}
+.cr{background:#fff;border:1px solid #dadce0;border-radius:10px;padding:10px 12px;max-width:380px;font-size:.85rem;color:#1d1d1d}
+.crh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.stt{color:#188038;font-weight:700}
+.crb{display:inline-block;border:1px solid #747775;border-radius:6px;padding:5px 10px;color:#0b57d0;font-weight:700}
+.crm{display:flex;gap:6px;margin:8px 0}.crm span{border:1px solid #dadce0;border-radius:6px;padding:4px 8px;background:#f8f9fa}
+.crf{overflow:hidden;margin:6px 0;border:1px solid #0b57d0;border-radius:6px;padding:6px 8px;font-family:ui-monospace,Consolas,monospace;font-size:.75rem;color:#0b57d0}
+.crb2{font-family:system-ui,Arial;color:#0b57d0;font-weight:700}
+.att{border:1px solid #dadce0;border-radius:6px;padding:6px 8px;margin:6px 0;background:#f8f9fa}
+.crb3{display:inline-block;background:#1a73e8;color:#fff;border-radius:6px;padding:6px 16px;font-weight:700;margin-top:4px}
+.avs{display:flex;flex-wrap:wrap;gap:8px}.av{background:#fff;border-radius:8px;padding:8px 10px;font-size:.85rem;color:#1d1d1d;display:flex;flex-direction:column;gap:2px}
+.av.ok{border:2px solid #188038}.av.bad{border:2px solid #d93025}
+.ms td{white-space:nowrap}.ms.mini td{white-space:normal;word-break:normal;overflow-wrap:anywhere;font-size:.68rem;padding:3px 4px;min-width:0}.ms.mini th{padding:2px 3px}
+
+.lv{border:2px solid var(--line)}
+.team{border:2px solid var(--cyan)}.team ol{padding-left:1.2em}.team li{margin:.45em 0}
+.slh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rp{font:inherit;font-size:.75rem;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+body:not(.anim-on) .rp{display:none}
+.vis{background:#f6f7fb;color:#1d1d1d;border-radius:10px;padding:10px;margin:6px 0 10px;overflow-x:auto}
+.ms{max-width:420px}
+.ms table{border-collapse:collapse;font-size:.8rem;background:#fff;width:100%}
+.ms th{background:#e8eaed;color:#444;font-weight:600;border:1px solid #c6c6c6;padding:3px 6px;font-size:.72rem}
+.ms td{border:1px solid #dadce0;padding:4px 8px;min-width:46px;height:26px}
+.ms td.h{font-weight:700}
+.ms td.sel{outline:2px solid #1a73e8;outline-offset:-2px;background:#fff}
+.ms td.r1{background:#e8f0fe;outline:2px dashed #1a73e8;outline-offset:-2px}
+.ms td.r2{background:#fce8e6;outline:2px dashed #d93025;outline-offset:-2px}
+.ms td.r3{background:#f3e8fd;outline:2px dashed #9334e6;outline-offset:-2px}
+.ms td.fl{background:#e8f0fe}
+.fb{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #c6c6c6;border-bottom:0;padding:4px 8px;font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
+.fb .nm{color:#444;min-width:30px;font-weight:700}.fb .fx{color:#888;font-style:italic}.fb .fv{color:#0b57d0}
+.cap2{margin:.5em 0 0;font-size:.9rem;color:#1d1d1d}.cap2 code{background:#e8eaed;color:#111}
+kbd{background:#333;color:#fff;border-radius:4px;padding:1px 6px;font-size:.8rem}
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+.mi{display:inline-block;background:#fff;border:1px solid #c6c6c6;border-radius:6px;padding:4px 10px;font-size:.85rem;color:#1d1d1d}
+.ma{color:#666}
+.chart{background:#fff;border:1px solid #dadce0;border-radius:8px;padding:8px 10px;margin-top:8px;max-width:360px}
+.ct{margin:0 0 6px;font-weight:700;font-size:.85rem;color:#1d1d1d;min-height:1.2em}
+.bars{display:flex;align-items:flex-end;gap:14px;height:110px;border-bottom:2px solid #999;padding:0 6px}
+.bc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar{width:34px;background:#4285f4;border-radius:3px 3px 0 0}
+.bc small{font-size:.65rem;color:#444;margin-top:2px;position:relative;top:16px}
+.chart .bars{margin-bottom:18px}
+.colab{background:#1e1e1e;border-radius:8px;padding:8px;font-family:ui-monospace,Consolas,monospace;font-size:.75rem;color:#d4d4d4;max-width:460px}
+.cc{display:flex;gap:8px;align-items:flex-start}
+.run{flex:none;width:26px;height:26px;border-radius:50%;background:#e8eaed;color:#1e1e1e;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem}
+.code div{white-space:pre-wrap;word-break:break-word}
+.out{margin-top:6px;border-top:1px solid #444;padding-top:6px}.out .ol{display:block;white-space:pre;color:#e8e8e8}
+.out .ty{color:#9cdcfe}
+.pc{background:#1e1e1e;color:#d4d4d4;border-radius:8px;padding:8px 10px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;max-width:460px}
+.pc div{white-space:pre-wrap;word-break:break-word;border-radius:4px;padding:0 4px}.pc .hl{background:#3a3d16}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1.15rem;color:#1d1d1d;margin:4px 0}
+.eq b{background:#fff;border:2px solid #1a73e8;border-radius:8px;padding:2px 10px}
+.ob{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.okb,.badb{border-radius:8px;padding:8px;font-size:.85rem;color:#1d1d1d}.okb{background:#e6f4ea;border:2px solid #188038}.badb{background:#fce8e6;border:2px solid #d93025}
+.okb code,.badb code{background:rgba(0,0,0,.06);color:#111}
+.brw{background:#fff;border:1px solid #c6c6c6;border-radius:999px;padding:5px 14px;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;color:#1d1d1d;max-width:360px}
+.nbtn{display:inline-block;margin-top:10px;background:#1a73e8;color:#fff;border-radius:8px;padding:6px 14px;font-weight:700;font-size:.9rem}
+.top b{font-size:.95rem}.animt{flex:none;font:inherit;font-size:.75rem;font-weight:700;border:2px solid var(--cyan);background:transparent;color:var(--cyan);border-radius:999px;padding:6px 12px;cursor:pointer}
+.animt[aria-pressed="true"]{background:var(--cyan);color:#06222a}
+@keyframes ap{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes ty{from{width:0}to{width:calc(var(--n)*1ch)}}
+@keyframes fl{0%{background:#fff}50%{background:#aecbfa}100%{background:#e8f0fe}}
+@keyframes pu{0%,100%{box-shadow:0 0 0 0 rgba(251,188,4,0)}50%{box-shadow:0 0 0 4px rgba(251,188,4,.95)}}
+@keyframes gr{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ap{display:inline-block}
+.anim-on .sl.play .ap{animation:ap .45s ease var(--d,0s) both}
+.anim-on .sl.play .ty{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;animation:ty 1.3s steps(var(--n)) var(--d,0s) both}
+.anim-on .sl.play .fl{animation:fl .7s ease var(--d,0s) both}
+.anim-on .sl.play .pu{animation:pu 1.1s ease var(--d,0s) 3}
+.anim-on .sl.play .gr{transform-origin:bottom;animation:gr .6s ease var(--d,0s) both}
+.menu .ap,.eq .ap{display:inline-flex}
+@media (max-width:520px){.ob{grid-template-columns:1fr}}
+
+.dp{background:#fff;border-radius:8px;max-width:420px;box-shadow:0 1px 4px rgba(0,0,0,.25);overflow:hidden}
+.dph{background:#f1f3f4;color:#444;font-size:.75rem;padding:4px 10px;border-bottom:1px solid #dadce0}
+.dpb{padding:12px 16px;color:#1d1d1d;font-size:.85rem;font-family:Arial,sans-serif}
+.dl{min-height:1.4em;margin:2px 0}.dl.t1{font-weight:800;font-size:1rem}.dl.t2{font-weight:800;color:#0b57d0;margin-top:8px}
+.dl.hl{background:#fff1b8;border-radius:4px;padding:0 4px}.dl.gr{color:#777;font-style:italic}
+.c2m{display:flex;flex-direction:column;gap:6px;max-width:420px}
+.bub{background:#dcf8c6;color:#1d1d1d;border-radius:12px 12px 12px 2px;padding:8px 12px;font-size:.9rem}
+.arr{color:#1d1d1d;font-weight:700;font-size:.85rem}
+.formal{background:#fff;color:#1d1d1d;border:2px solid #0b57d0;border-radius:8px;padding:8px 12px;font-size:.88rem}
+.mail{background:#fff;color:#1d1d1d;border-radius:8px;border:1px solid #dadce0;max-width:440px;font-size:.85rem;font-family:Arial,sans-serif}
+.mr{border-bottom:1px solid #eee;padding:6px 10px}.mr b{color:#666;display:inline-block;min-width:62px}
+.mb{padding:8px 10px}.mb div{min-height:1.3em}
+.phish .pl{padding:6px 10px;border-bottom:1px solid #eee}
+.flag{display:inline-block;background:#fce8e6;color:#a50e0e;border:1px solid #d93025;border-radius:6px;padding:0 6px;font-size:.75rem;font-weight:700;margin-left:4px}
+.ck{background:#fff;color:#1d1d1d;border-radius:8px;padding:8px 12px;font-size:.88rem;max-width:420px}.ck div{margin:3px 0}
+.sld{aspect-ratio:16/9;max-width:360px;border-radius:6px;padding:14px 16px;box-shadow:0 2px 6px rgba(0,0,0,.35);font-family:Arial,sans-serif;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.sld h5{margin:0;font-size:1.15rem}.sld p{margin:0;font-size:.8rem}.sld ul{margin:0;padding-left:1.1em;font-size:.8rem}
+.sld .nm{margin-top:auto;font-size:.65rem;opacity:.95;border-top:1px solid currentColor;padding-top:3px}
+.sld.bad{outline:3px solid #d93025}.sld.good{outline:3px solid #188038}
+.pal{display:flex;gap:10px;flex-wrap:wrap}.sw{background:#fff;border-radius:8px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#1d1d1d}
+.sw i{display:block;width:56px;height:40px;border-radius:6px;border:1px solid #ccc}.sw code{background:#eee;color:#111;font-size:.72rem}.sw small{font-size:.7rem}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two2>*{min-width:0}
+.tt{border-collapse:collapse;background:#fff;color:#1d1d1d;font-size:.8rem}.tt td,.tt th{border:1px solid #ccc;padding:4px 8px}.tt th{background:#e8eaed}
+.quote p{margin:.35em 0}
+.ap:has(>.sld){display:block}.sld{width:100%}
+.lbl{font-size:.75rem;font-weight:800;margin:2px 0;color:#1d1d1d}
+@media (max-width:520px){.two2{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="top"><b>🎯 Se Liga · Informática Empresarial</b><button class="animt" id="animt" type="button" aria-pressed="true">✨ Animação ligada</button></div>
+<main>
+<section class="mis" id="sl">
+ <p class="kicker">Se Liga · Informática Empresarial · 2º ADM</p>
+ <h2>📽️ A apresentação da empresa</h2>
+ <div class="story card"><button class="say" type="button" data-say="hs">🔊 Ouvir</button><p id="hs">Esta é a atividade do Se Liga para vocês recuperarem a nota. A sua equipe abriu uma empresa na Cidade Neon e vai apresentar o negócio para um investidor. Vocês são o setor de comunicação: eu quero uma <b>apresentação institucional</b> no Google Apresentações, com a identidade visual que vocês criarem, a ferramenta certa para cada tarefa, uma foto usada do jeito certo e uma carta de apresentação.</p></div>
+
+ <div class="card rules"><h3>📌 Como funciona</h3><ul>
+  <li>⭐ A atividade tem <b>3 níveis</b>, do mais simples ao mais difícil. O objetivo é chegar no <b>Nível 3</b>. Para eu aceitar a entrega, vocês precisam entregar <b>pelo menos o Nível 1 completo</b>.</li>
+  <li>📝 Pode ser feita no computador ou à mão (versão papel lá no final). As duas valem igual.</li>
+  <li>🗣️ Eu posso pedir para qualquer pessoa do grupo explicar uma parte. Todo mundo precisa saber o que fez.</li>
+  <li>🤖 Texto copiado de IA ou da internet eu não aceito: quero as palavras de vocês.</li>
+  <li>💡 Travou? Cada nível tem dicas com desenho. Passem uma por uma com as setas.</li>
+  <li>🐞 Achou erro na atividade? Comentem no Classroom citando o código (ex.: <b>IE2-N2a</b>).</li></ul></div>
+
+ <div class="card team"><h3>👥 Grupos: como eu vou saber quem fez</h3>
+  <p>Podem fazer em grupo de até 4 pessoas ou sozinhos. Eu confiro os nomes direto no arquivo, então sigam estas regras:</p>
+  <ol>
+<li><b class="tag">IE2-G1</b> No <b>slide 1</b> (a capa), numa caixa de texto embaixo, escrevam <b>Equipe:</b> e o <b>nome completo e o número</b> de todos do grupo, separados por ponto e vírgula. Exemplo: <code>Equipe: Ana Souza nº 3; Bruno Lima nº 5</code></li>
+<li><b class="tag">IE2-G2</b> <b>Cada pessoa</b> do grupo entrega a atividade na própria conta do Classroom, com o mesmo link da apresentação. Quem não entregar na sua conta fica sem a atividade, mesmo com o nome na capa.</li>
+<li><b class="tag">IE2-G3</b> Nome em comentário ou nas anotações do slide eu não considero. Vale o que está na capa.</li>
+<li><b class="tag">IE2-G4</b> A apresentação precisa abrir para mim: <b>Compartilhar → Qualquer pessoa com o link → Leitor</b>.</li></ol></div>
+
+ <h3>🗺️ O que eu quero em cada lugar</h3>
+ <p>Eu vou dizer o que vocês escrevem em cada lugar. Olhem a cor:</p><p class="leg"><span class="k k1">Escrevam igual ao que eu pedi</span> <span class="k k2">Vocês escrevem com as palavras de vocês</span></p><div class="tw"><table class="map"><thead><tr><th>Onde</th><th>O que eu quero</th><th>Quando</th></tr></thead><tbody><tr class="k2"><td>Slide 1 – Capa</td><td>Nome da empresa que vocês inventaram, um slogan curto e, embaixo, <b>Equipe:</b> com nomes e números</td><td>Nível 1</td></tr><tr class="k2"><td>Slide 2</td><td>Título <b>Quem somos</b> e 3 frases curtas: o que a empresa faz, para quem e o que tem de diferente</td><td>Nível 1</td></tr><tr class="k2"><td>Slide 3</td><td>Título <b>Identidade visual</b>: as 3 cores (com o código, ex.: <code>#0d2b4e</code>), as 2 fontes (título e texto) e uma frase dizendo por que escolheram</td><td>Nível 1</td></tr><tr class="k1"><td>Todos os slides</td><td>As mesmas 3 cores e as mesmas 2 fontes. Texto com no mínimo tamanho 18 e no máximo 6 linhas</td><td>Nível 1</td></tr><tr class="k2"><td>Slide 4</td><td>Título <b>A ferramenta certa</b> e uma tabela com 3 tarefas da empresa e a ferramenta de cada uma</td><td>Nível 2</td></tr><tr class="k2"><td>Slide 5</td><td>Título <b>Nosso trabalho</b>, uma foto de banco gratuito e embaixo o crédito: <b>Foto: nome do autor – site</b></td><td>Nível 2</td></tr><tr class="k2"><td>Slide 6</td><td>Título <b>Carta de apresentação</b> e a carta de um integrante para a vaga de assistente administrativo, em 4 partes curtas</td><td>Nível 3</td></tr></tbody></table></div>
+
+ <h3>🪜 Passo a passo para começar</h3>
+ <ol class="steps"><li class="st" data-id="IE2-P1"><label class="chk"><input type="checkbox" data-save="IE2-P1"><span><b class="tag">IE2-P1</b> Criem a apresentação</span></label><div class="sb"><p>Abram o <a href="https://slides.new" target="_blank" rel="noopener">Google Apresentações</a> (apresentação em branco). Deem o nome do arquivo de <b>Se Liga – Apresentação da empresa</b> (cliquem em “Apresentação sem título”, em cima à esquerda).</p></div></li><li class="st" data-id="IE2-P2"><label class="chk"><input type="checkbox" data-save="IE2-P2"><span><b class="tag">IE2-P2</b> Inventem a empresa</span></label><div class="sb"><p>Combinem no grupo: o nome da empresa, o que ela faz (pode ser na Cidade Neon: entregas, oficina, lanchonete, loja de games…) e um slogan curto. Eu quero uma empresa que vocês inventaram, não uma marca que já existe.</p></div></li><li class="st" data-id="IE2-P3"><label class="chk"><input type="checkbox" data-save="IE2-P3"><span><b class="tag">IE2-P3</b> Escolham as cores e as fontes</span></label><div class="sb"><p>Escolham <b>3 cores</b> (fundo, texto e destaque) e <b>2 fontes</b> (uma para título e uma para texto). Anotem os códigos das cores: vão usar em todos os slides.</p></div></li><li class="st" data-id="IE2-P4"><label class="chk"><input type="checkbox" data-save="IE2-P4"><span><b class="tag">IE2-P4</b> Criem os 6 slides vazios</span></label><div class="sb"><p>Cliquem no <b>+</b> (Novo slide) até ter 6 slides. Depois vocês preenchem cada um na ordem do mapa acima.</p></div></li><li class="st" data-id="IE2-P5"><label class="chk"><input type="checkbox" data-save="IE2-P5"><span><b class="tag">IE2-P5</b> Montem a capa com os nomes</span></label><div class="sb"><p>No slide 1: nome da empresa, slogan e, numa caixa de texto embaixo (<b>Inserir → Caixa de texto</b>), <b>Equipe:</b> com o nome completo e o número de todos.</p></div></li><li class="st" data-id="IE2-P6"><label class="chk"><input type="checkbox" data-save="IE2-P6"><span><b class="tag">IE2-P6</b> Confiram com o meu exemplo e comecem o Nível 1</span></label><div class="sb"><p>Comparem com o meu exemplo logo abaixo: a ordem dos slides precisa ser a mesma.</p></div></li></ol>
+
+ <h3>👀 Meu exemplo, para conferir os lugares</h3>
+ <p>Esta é a empresa do meu exemplo. A de vocês tem outro nome, outras cores e outros textos.</p>
+ <div class="two2"><div><p class="lbl" style="color:var(--ink)">Slide 1</p><span class="ap " style="--d:0s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">TURBO ENTREGAS</h5><p>Sua encomenda na hora certa</p><p class="nm">Equipe: Ana Souza nº 3; Bruno Lima nº 5</p></div></span></div><div><p class="lbl" style="color:var(--ink)">Slide 2</p><span class="ap " style="--d:0s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">Quem somos</h5><ul><li>Entregamos encomendas de moto</li><li>Para lojas do centro e dos bairros</li><li>Rastreamento em tempo real</li></ul></div></span></div><div><p class="lbl" style="color:var(--ink)">Slide 3</p><span class="ap " style="--d:0s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">Identidade visual</h5><p>Cores: #0d2b4e · #ffffff · #ffc94d</p><p>Fontes: Montserrat (título) · Arial (texto)</p><p>O azul passa confiança e o amarelo chama atenção.</p></div></span></div><div><p class="lbl" style="color:var(--ink)">Slide 4</p><span class="ap " style="--d:0s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">A ferramenta certa</h5><table class="tt" style="font-size:.6rem"><tr><th>Tarefa</th><th>Ferramenta</th></tr><tr><td>Calcular o salário dos entregadores</td><td>Planilhas</td></tr><tr><td>Mandar a proposta para o cliente</td><td>Documentos + e-mail</td></tr><tr><td>Mostrar a empresa ao investidor</td><td>Apresentações</td></tr></table></div></span></div><div><p class="lbl" style="color:var(--ink)">Slide 5</p><span class="ap " style="--d:0s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">Nosso trabalho</h5><div style="flex:1;background:#5b7da6;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🏍️📦</div><p style="font-size:.6rem">Foto: Nome do Autor – Pexels</p></div></span></div><div><p class="lbl" style="color:var(--ink)">Slide 6</p><span class="ap " style="--d:0s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">Carta de apresentação</h5><p style="font-size:.58rem">Prezados, meu nome é Ana Souza, tenho 16 anos e estudo Administração. · Sou organizada e gosto de atender pessoas. · Quero a vaga de assistente para aprender sobre logística. · Agradeço a atenção. Ana Souza</p></div></span></div></div>
+
+ <h3>⭐ Os 3 níveis</h3>
+ <div class="lv"><h4><span class="badge">Nível 1</span> Capa, Quem somos e Identidade visual <span class="pts">obrigatório</span></h4><ul>
+   <li><b class="tag">IE2-N1a</b> <b>Slide 1 – Capa:</b> nome da empresa, slogan e a caixa <b>Equipe:</b> com nomes e números.</li>
+   <li><b class="tag">IE2-N1b</b> <b>Slide 2 – Quem somos:</b> 3 frases curtas: o que a empresa faz, para quem e o que tem de diferente.</li>
+   <li><b class="tag">IE2-N1c</b> <b>Slide 3 – Identidade visual:</b> as 3 cores com código, as 2 fontes e por que escolheram.</li>
+   <li><b class="tag">IE2-N1d</b> Em <b>todos</b> os slides: as mesmas cores e fontes, letra 18 ou maior, no máximo 6 linhas, texto fácil de ler.</li></ul><details class="hint"><summary>💡 Travou? Ver dicas (6)</summary><div class="car" data-n="6"><div class="vp"><div class="track"><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 1 de 6"><div class="slh"><p class="sln">Dica 1 de 6 · <b>A capa</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><span class="ap " style="--d:0.2s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">TURBO ENTREGAS</h5><p>Sua encomenda na hora certa</p><p class="nm">Equipe: Ana Souza nº 3; Bruno Lima nº 5</p></div></span></div><p>Nome da empresa grande, slogan embaixo e a caixa <b>Equipe:</b> com nomes e números. Pode desenhar um logotipo simples com <b>Inserir → Forma</b>.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 2 de 6"><div class="slh"><p class="sln">Dica 2 de 6 · <b>Trocar a cor do fundo</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="menu"><span class="ap " style="--d:0.2s"><b class="mi pu" style="--d:0.4s">Slide</b></span><span class="ap " style="--d:0.5s"><span class="ma">▸</span></span><span class="ap " style="--d:0.8s"><b class="mi pu" style="--d:1.0s">Alterar plano de fundo</b></span><span class="ap " style="--d:1.1s"><span class="ma">▸</span></span><span class="ap " style="--d:1.4s"><b class="mi pu" style="--d:1.5999999999999999s">Cor</b></span><span class="ap " style="--d:1.7s"><span class="ma">▸</span></span><span class="ap " style="--d:1.9999999999999998s"><b class="mi pu" style="--d:2.1999999999999997s">Personalizado</b></span></div><span class="ap " style="--d:2.4s"><div class="pal"><span class="ap " style="--d:0.0s"><div class="sw"><i style="background:#0d2b4e"></i><code>#0d2b4e</code><small>fundo</small></div></span></div></span></div><p>Menu <b>Slide → Alterar plano de fundo</b>. Em <b>Cor</b>, escolham <b>Personalizado</b> e colem o código da cor de fundo. Cliquem em <b>Adicionar ao tema</b> para valer em todos os slides.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 3 de 6"><div class="slh"><p class="sln">Dica 3 de 6 · <b>Trocar a cor e a fonte do texto</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="menu"><span class="ap " style="--d:0.2s"><b class="mi pu" style="--d:0.4s">Selecionar o texto</b></span><span class="ap " style="--d:0.5s"><span class="ma">▸</span></span><span class="ap " style="--d:0.8s"><b class="mi pu" style="--d:1.0s">A (cor do texto)</b></span><span class="ap " style="--d:1.1s"><span class="ma">▸</span></span><span class="ap " style="--d:1.4s"><b class="mi pu" style="--d:1.5999999999999999s">Personalizado</b></span></div><span class="ap " style="--d:1.8s"><div class="menu"><span class="ap " style="--d:0.0s"><b class="mi pu" style="--d:0.2s">Selecionar o texto</b></span><span class="ap " style="--d:0.3s"><span class="ma">▸</span></span><span class="ap " style="--d:0.6s"><b class="mi pu" style="--d:0.8s">Fonte</b></span><span class="ap " style="--d:0.8999999999999999s"><span class="ma">▸</span></span><span class="ap " style="--d:1.2s"><b class="mi pu" style="--d:1.4s">Montserrat</b></span></div></span></div><p>Selecionem o texto. Na barra de cima, o <b>A</b> sublinhado muda a cor e a caixa com o nome da fonte muda a fonte.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 4 de 6"><div class="slh"><p class="sln">Dica 4 de 6 · <b>Contraste: dá para ler?</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="two2"><span class="ap " style="--d:0.2s"><div class="sld bad" style="background:#fff3b0;color:#ffe27a"><h5>Quem somos</h5><p>Texto claro no fundo claro</p></div></span><span class="ap " style="--d:0.6s"><div class="sld good" style="background:#0d2b4e;color:#ffffff"><h5>Quem somos</h5><p>Texto claro no fundo escuro</p></div></span></div></div><p>Fundo escuro pede letra clara; fundo claro pede letra escura. Se precisar forçar a vista, eu não aceito.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 5 de 6"><div class="slh"><p class="sln">Dica 5 de 6 · <b>Pouco texto por slide</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="two2"><span class="ap " style="--d:0.2s"><div class="sld bad" style="background:#0d2b4e;color:#ffffff"><h5>Quem somos</h5><p style="font-size:.5rem">A nossa empresa foi criada com o objetivo de oferecer serviços de entrega de encomendas para lojas e pessoas físicas de toda a cidade, com agilidade, segurança e preço justo, além de contar com uma equipe treinada e comprometida com a satisfação total…</p></div></span><span class="ap " style="--d:0.6s"><div class="sld good " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">Quem somos</h5><ul><li>Entregamos encomendas de moto</li><li>Para lojas do centro e dos bairros</li><li>Rastreamento em tempo real</li></ul></div></span></div></div><p>No máximo 6 linhas e letra tamanho 18 ou maior. Frase curta, uma ideia por linha.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 6 de 6"><div class="slh"><p class="sln">Dica 6 de 6 · <b>O slide da identidade</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><span class="ap " style="--d:0.2s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">Identidade visual</h5><p>Cores: #0d2b4e · #ffffff · #ffc94d</p><p>Fontes: Montserrat (título) · Arial (texto)</p><p>O azul passa confiança e o amarelo chama atenção.</p></div></span><span class="ap " style="--d:1.2s"><div class="pal"><span class="ap " style="--d:0.0s"><div class="sw"><i style="background:#0d2b4e"></i><code>#0d2b4e</code><small>fundo</small></div></span><span class="ap " style="--d:0.5s"><div class="sw"><i style="background:#ffffff"></i><code>#ffffff</code><small>texto</small></div></span><span class="ap " style="--d:1.0s"><div class="sw"><i style="background:#ffc94d"></i><code>#ffc94d</code><small>destaque</small></div></span></div></span></div><p>No slide 3 eu quero os 3 códigos de cor, as 2 fontes e uma frase dizendo por que escolheram. Depois confiram: todos os slides usam essas cores e fontes?</p></div></div></div><div class="nav"><button class="arw prev" type="button" aria-label="Dica anterior">◀</button><div class="dots"><button class="dot" type="button" aria-label="Ir para a dica 1" data-i="0"></button><button class="dot" type="button" aria-label="Ir para a dica 2" data-i="1"></button><button class="dot" type="button" aria-label="Ir para a dica 3" data-i="2"></button><button class="dot" type="button" aria-label="Ir para a dica 4" data-i="3"></button><button class="dot" type="button" aria-label="Ir para a dica 5" data-i="4"></button><button class="dot" type="button" aria-label="Ir para a dica 6" data-i="5"></button></div><button class="arw next" type="button" aria-label="Próxima dica">▶</button></div></div></details></div><div class="lv"><h4><span class="badge">Nível 2</span> Ferramenta certa e foto com crédito</h4><ul>
+   <li><b class="tag">IE2-N2a</b> <b>Slide 4 – A ferramenta certa:</b> uma tabela com 3 tarefas da empresa e a ferramenta de cada uma (Planilhas, Documentos, Apresentações ou E-mail).</li>
+   <li><b class="tag">IE2-N2b</b> <b>Slide 5 – Nosso trabalho:</b> uma foto de banco gratuito (Pexels, Unsplash ou Pixabay) e, embaixo, <b>Foto: nome do autor – site</b>.</li></ul><details class="hint"><summary>💡 Travou? Ver dicas (5)</summary><div class="car" data-n="5"><div class="vp"><div class="track"><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 1 de 5"><div class="slh"><p class="sln">Dica 1 de 5 · <b>Qual ferramenta?</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><table class="tt"><tr><th>Se a tarefa é…</th><th>Eu uso</th></tr><tr><td>Fazer conta, tabela, salário</td><td>📊 Planilhas</td></tr><tr><td>Escrever proposta, carta, contrato</td><td>📄 Documentos</td></tr><tr><td>Mostrar para um grupo de pessoas</td><td>📽️ Apresentações</td></tr><tr><td>Falar com o cliente por escrito</td><td>✉️ E-mail</td></tr></table></div><p>Pensem em 3 tarefas da empresa de vocês e escrevam a ferramenta certa de cada uma.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 2 de 5"><div class="slh"><p class="sln">Dica 2 de 5 · <b>Inserir a tabela</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="menu"><span class="ap " style="--d:0.2s"><b class="mi pu" style="--d:0.4s">Inserir</b></span><span class="ap " style="--d:0.5s"><span class="ma">▸</span></span><span class="ap " style="--d:0.8s"><b class="mi pu" style="--d:1.0s">Tabela</b></span><span class="ap " style="--d:1.1s"><span class="ma">▸</span></span><span class="ap " style="--d:1.4s"><b class="mi pu" style="--d:1.5999999999999999s">2 × 4</b></span></div><span class="ap " style="--d:2.0s"><span class="ap " style="--d:0s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">A ferramenta certa</h5><table class="tt" style="font-size:.6rem"><tr><th>Tarefa</th><th>Ferramenta</th></tr><tr><td>Calcular o salário dos entregadores</td><td>Planilhas</td></tr><tr><td>Mandar a proposta para o cliente</td><td>Documentos + e-mail</td></tr><tr><td>Mostrar a empresa ao investidor</td><td>Apresentações</td></tr></table></div></span></span></div><p>Menu <b>Inserir → Tabela</b> e escolham 2 colunas e 4 linhas: a primeira linha é o título (Tarefa · Ferramenta).</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 3 de 5"><div class="slh"><p class="sln">Dica 3 de 5 · <b>Foto que eu posso usar</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="ob"><div class="okb">✅ Pexels · Unsplash · Pixabay (gratuitos)</div><div class="badb">❌ Foto do Google Imagens sem saber de quem é</div></div></div><p>Foto tem dono. Peguem de um banco de imagens gratuito: <a href="https://www.pexels.com/pt-br/" target="_blank" rel="noopener">Pexels</a>, <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> ou <a href="https://pixabay.com/pt/" target="_blank" rel="noopener">Pixabay</a>.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 4 de 5"><div class="slh"><p class="sln">Dica 4 de 5 · <b>Colocar a foto no slide</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="menu"><span class="ap " style="--d:0.2s"><b class="mi pu" style="--d:0.4s">Inserir</b></span><span class="ap " style="--d:0.5s"><span class="ma">▸</span></span><span class="ap " style="--d:0.8s"><b class="mi pu" style="--d:1.0s">Imagem</b></span><span class="ap " style="--d:1.1s"><span class="ma">▸</span></span><span class="ap " style="--d:1.4s"><b class="mi pu" style="--d:1.5999999999999999s">Fazer upload do computador</b></span></div></div><p>Baixem a foto do site e usem <b>Inserir → Imagem → Fazer upload do computador</b>.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 5 de 5"><div class="slh"><p class="sln">Dica 5 de 5 · <b>O crédito da foto</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><span class="ap " style="--d:0.2s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">Nosso trabalho</h5><div style="flex:1;background:#5b7da6;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🏍️📦</div><p style="font-size:.6rem">Foto: Nome do Autor – Pexels</p></div></span><span class="ap " style="--d:1.2s"><p class="cap2">Embaixo da foto: <b>Foto: nome do autor – nome do site</b></p></span></div><p>O nome do autor aparece no site, perto do botão de baixar. Eu quero o crédito embaixo da foto.</p></div></div></div><div class="nav"><button class="arw prev" type="button" aria-label="Dica anterior">◀</button><div class="dots"><button class="dot" type="button" aria-label="Ir para a dica 1" data-i="0"></button><button class="dot" type="button" aria-label="Ir para a dica 2" data-i="1"></button><button class="dot" type="button" aria-label="Ir para a dica 3" data-i="2"></button><button class="dot" type="button" aria-label="Ir para a dica 4" data-i="3"></button><button class="dot" type="button" aria-label="Ir para a dica 5" data-i="4"></button></div><button class="arw next" type="button" aria-label="Próxima dica">▶</button></div></div></details></div><div class="lv"><h4><span class="badge">Nível 3</span> Carta de apresentação <span class="pts">nível máximo</span></h4><ul><li><b class="tag">IE2-N3</b> <b>Slide 6 – Carta de apresentação:</b> um integrante escreve a carta dele para a vaga de <b>assistente administrativo na Neon Entregas</b> (atender clientes, organizar pedidos, usar planilhas e e-mail), em 4 frases: quem eu sou, o que sei fazer, por que quero a vaga e agradecimento com o nome.</li></ul><details class="hint"><summary>💡 Travou? Ver dicas (4)</summary><div class="car" data-n="4"><div class="vp"><div class="track"><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 1 de 4"><div class="slh"><p class="sln">Dica 1 de 4 · <b>As 4 partes da carta</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="ck"><span class="ap " style="--d:0.3s"><div>✅ 1. Saudação e quem eu sou (nome, idade, curso)</div></span><span class="ap " style="--d:0.8s"><div>✅ 2. O que eu sei fazer (2 qualidades)</div></span><span class="ap " style="--d:1.3s"><div>✅ 3. Por que eu quero a vaga</div></span><span class="ap " style="--d:1.8s"><div>✅ 4. Agradecimento e nome</div></span></div></div><p>Um integrante do grupo escreve a carta dele. Cada parte em uma frase.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 2 de 4"><div class="slh"><p class="sln">Dica 2 de 4 · <b>A vaga</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="mail"><div class="mr"><b>Vaga</b> Assistente administrativo – Neon Entregas</div><div class="mb"><div>Atender clientes, organizar pedidos, usar planilhas e e-mail.</div></div></div></div><p>A carta é para essa vaga. Liguem as qualidades de vocês com o que a vaga pede.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 3 de 4"><div class="slh"><p class="sln">Dica 3 de 4 · <b>Formal, sem exagero</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="ob"><div class="okb">✅ “Sou organizada e gosto de atender pessoas.”</div><div class="badb">❌ “Sou a melhor do mundo, me contrata aí kkk”</div></div></div><p>Escrevam como se fosse para uma empresa de verdade: educado e direto.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 4 de 4"><div class="slh"><p class="sln">Dica 4 de 4 · <b>No slide</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><span class="ap " style="--d:0.2s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">Carta de apresentação</h5><p style="font-size:.58rem">Prezados, meu nome é Ana Souza, tenho 16 anos e estudo Administração. · Sou organizada e gosto de atender pessoas. · Quero a vaga de assistente para aprender sobre logística. · Agradeço a atenção. Ana Souza</p></div></span></div><p>As 4 frases no slide 6, letra 18 ou maior. Se não couber, diminuam as palavras, não a letra.</p></div></div></div><div class="nav"><button class="arw prev" type="button" aria-label="Dica anterior">◀</button><div class="dots"><button class="dot" type="button" aria-label="Ir para a dica 1" data-i="0"></button><button class="dot" type="button" aria-label="Ir para a dica 2" data-i="1"></button><button class="dot" type="button" aria-label="Ir para a dica 3" data-i="2"></button><button class="dot" type="button" aria-label="Ir para a dica 4" data-i="3"></button></div><button class="arw next" type="button" aria-label="Próxima dica">▶</button></div></div></details></div>
+
+ <h3>📦 Como entregar</h3>
+ <p>Vejam o passo a passo animado. Ele mostra cada clique da entrega.</p>
+ <details class="hint ent" open><summary>▶️ Ver o passo a passo da entrega</summary><div class="car" data-n="5"><div class="vp"><div class="track"><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 1 de 5"><div class="slh"><p class="sln">Passo 1 de 5 · <b>Nomes no lugar certo</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><span class="ap " style="--d:0.2s"><div class="sld " style="background:#0d2b4e;color:#ffffff"><h5 style="color:#ffc94d">TURBO ENTREGAS</h5><p>Sua encomenda na hora certa</p><p class="nm">Equipe: Ana Souza nº 3; Bruno Lima nº 5</p></div></span><span class="ap " style="--d:1.0s"><p class="cap2">A caixa <b>Equipe:</b> fica embaixo, na capa.</p></span></div><p>Nome completo e número de todos na capa, depois de <b>Equipe:</b>. É aqui que eu confiro quem fez.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 2 de 5"><div class="slh"><p class="sln">Passo 2 de 5 · <b>Compartilhar</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="sd"><span class="ap " style="--d:0.1s"><span class="shb pu" style="--d:.4s">🔗 Compartilhar</span></span><span class="ap " style="--d:0.7s"><div class="dlg"><b>Acesso geral</b><div class="row">🔒 <span class="ap " style="--d:0.9s">Restrito ▾</span></div><span class="ap " style="--d:1.8s"><div class="row ok">🌐 <b>Qualquer pessoa com o link</b> <span class="role">Leitor ▾</span></div></span><div class="btns2"><span class="ap " style="--d:2.7s"><span class="cp2 pu" style="--d:3.0s">🔗 Copiar link</span></span><span class="ap " style="--d:3.2s"><span class="done">Concluído</span></span></div></div></span></div></div><p>Botão <b>Compartilhar</b> (em cima, à direita) → em <b>Acesso geral</b> troquem <b>Restrito</b> por <b>Qualquer pessoa com o link</b> → <b>Leitor</b> → <b>Copiar link</b> → <b>Concluído</b>.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 3 de 5"><div class="slh"><p class="sln">Passo 3 de 5 · <b>Testar o link</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="ob"><div class="okb">✅ Aba anônima abriu a apresentação</div><div class="badb">❌ Apareceu “Você precisa de acesso”</div></div><span class="ap " style="--d:0.6s"><p class="cap2">No Chrome: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>, colem o link e vejam se abre.</p></span></div><p>Se pedir acesso, eu também não consigo abrir. Voltem no Compartilhar e arrumem antes de entregar.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 4 de 5"><div class="slh"><p class="sln">Passo 4 de 5 · <b>Entregar no Classroom</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="cr"><div class="crh"><b>Seu trabalho</b><span class="ap " style="--d:4.6s"><span class="stt">Entregue ✅</span></span></div><span class="ap " style="--d:0.2s"><span class="crb pu" style="--d:.5s">+ Adicionar ou criar</span></span><span class="ap " style="--d:1.0s"><div class="crm"><span>Google Drive</span><span class="pu" style="--d:1.3s"><b>🔗 Link</b></span><span>Arquivo</span></div></span><span class="ap " style="--d:1.8s"><div class="crf"><span class="ty" style="--n:32;--d:2.0s">docs.google.com/presentation/...</span> <span class="ap " style="--d:3.3s"><span class="crb2">Adicionar link</span></span></div></span><span class="ap " style="--d:3.7s"><div class="att">📽️ Se Liga – Apresentação da empresa</div></span><span class="ap " style="--d:4.0s"><span class="crb3 pu" style="--d:4.3s">Entregar</span></span></div></div><p>Na atividade, em <b>Seu trabalho</b>: <b>+ Adicionar ou criar</b> → <b>Link</b> → colem o link → <b>Adicionar link</b> → <b>Entregar</b>.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 5 de 5"><div class="slh"><p class="sln">Passo 5 de 5 · <b>Cada pessoa entrega</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="avs"><span class="ap " style="--d:0.3s"><div class="av ok"><b>👤 Ana nº 3</b><span>✅ Entregue</span></div></span><span class="ap " style="--d:0.8s"><div class="av ok"><b>👤 Bruno nº 5</b><span>✅ Entregue</span></div></span><span class="ap " style="--d:1.3s"><div class="av bad"><b>👤 Carla nº 9</b><span>❌ Não entregou</span></div></span></div><span class="ap " style="--d:2.0s"><p class="cap2">A Carla está na capa, mas não entregou na conta dela: fica sem a atividade.</p></span></div><p>Todo mundo do grupo faz a entrega na própria conta, com o mesmo link.</p></div></div></div><div class="nav"><button class="arw prev" type="button" aria-label="Dica anterior">◀</button><div class="dots"><button class="dot" type="button" aria-label="Ir para a dica 1" data-i="0"></button><button class="dot" type="button" aria-label="Ir para a dica 2" data-i="1"></button><button class="dot" type="button" aria-label="Ir para a dica 3" data-i="2"></button><button class="dot" type="button" aria-label="Ir para a dica 4" data-i="3"></button><button class="dot" type="button" aria-label="Ir para a dica 5" data-i="4"></button></div><button class="arw next" type="button" aria-label="Próxima dica">▶</button></div></div></details>
+ <div class="card deliver"><h3>✅ Antes de clicar em Entregar, confiram</h3><ol><li>A <b>capa</b> tem <b>Equipe:</b> com o nome completo e o número de todos.</li>
+  <li>O <b>Nível 1</b> está completo: slides 1, 2 e 3, com as mesmas cores e fontes.</li>
+  <li>O link abre numa aba anônima.</li>
+  <li><b>Cada pessoa</b> do grupo colou o link na própria entrega e clicou em <b>Entregar</b>.</li></ol></div>
+
+ <h3>📝 Sem computador? Versão à mão</h3>
+ <div class="card paper" id="pp">
+  <p class="ponly"><b>Se Liga · Informática Empresarial · 2º ADM · A apresentação da empresa</b><br>Nomes completos e números: ______________________________________________ Turma: ____</p>
+  <ol>
+<li><b class="tag">IE2-PA1</b> Dividam uma cartolina (ou 6 folhas) em <b>6 retângulos deitados</b>, como 6 telas de slide, numerados de 1 a 6.</li>
+<li><b class="tag">IE2-PA2</b> Desenhem cada slide como no mapa: capa (com <b>Equipe:</b> e os nomes), Quem somos e Identidade visual (pintem as 3 cores e escrevam o nome das 2 fontes).</li>
+<li><b class="tag">IE2-PA3</b> Slide 4 com a tabela das ferramentas e slide 5 com um desenho no lugar da foto e o crédito “Desenho: nome de quem desenhou”.</li>
+<li><b class="tag">IE2-PA4</b> Slide 6 com a carta de apresentação em 4 frases.</li>
+<li><b class="tag">IE2-PA5</b> Usem as mesmas cores em todos os slides e letra grande, que dê para ler de longe.</li></ol>
+  <p>Os nomes e números de todos vão <b>no slide 1</b>, depois de “Equipe:”. Cada pessoa do grupo tira foto da cartolina (ou das folhas) e anexa na própria entrega do Classroom.</p>
+  <button class="btn print" type="button" data-print="pp">🖨️ Imprimir esta folha</button>
+ </div>
+</section></main>
+<footer>Informática Empresarial · 2º ADM · Prof. Rocco · Se Liga</footer>
+<div class="toast" id="toast" role="status"></div>
+<div id="printarea"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let store={};try{store=JSON.parse(localStorage.getItem('neon-v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('neon-v1',JSON.stringify(store))}catch(e){}};
+function show(id){$$('main > section').forEach(s=>s.hidden=s.id!==id);$('#home-btn').hidden=id==='home';window.scrollTo(0,0);try{history.replaceState(null,'','#'+id)}catch(e){}}
+$$('input[data-save]').forEach(i=>{i.checked=!!store[i.dataset.save];i.onchange=()=>{store[i.dataset.save]=i.checked;save()}});
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+$$('[data-cp]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.cp).innerText;
+ try{await navigator.clipboard.writeText(t);toast('Código copiado! Agora cole no editor.')}
+ catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.cp));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Código selecionado: aperte Ctrl+C')}});
+$$('[data-say]').forEach(b=>b.onclick=()=>{if(!('speechSynthesis' in window)){toast('Seu navegador não lê em voz alta');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.getElementById(b.dataset.say).innerText);u.lang='pt-BR';u.rate=.95;speechSynthesis.speak(u)});
+$$('[data-print]').forEach(b=>b.onclick=()=>{const a=$('#printarea');a.innerHTML='';const c=document.getElementById(b.dataset.print).cloneNode(true);c.removeAttribute('id');a.appendChild(c);document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),800)});
+
+
+
+const anim=$('#animt');let animOn=true;
+try{const v=localStorage.getItem('neon-anim');animOn=v===null?!matchMedia('(prefers-reduced-motion: reduce)').matches:v==='1'}catch(e){}
+function setAnim(v){animOn=v;document.body.classList.toggle('anim-on',v);anim.setAttribute('aria-pressed',v);anim.textContent=v?'✨ Animação ligada':'✨ Animação desligada';try{localStorage.setItem('neon-anim',v?'1':'0')}catch(e){}replay()}
+function replay(){$$('.car').forEach(c=>{const s=c.querySelectorAll('.sl')[c._i||0];if(s){s.classList.remove('play');void s.offsetWidth;s.classList.add('play')}})}
+anim.onclick=()=>setAnim(!animOn);
+$$('.car').forEach(c=>{const n=+c.dataset.n,tr=c.querySelector('.track'),pv=c.querySelector('.prev'),nx=c.querySelector('.next'),ds=[...c.querySelectorAll('.dot')],sls=[...c.querySelectorAll('.sl')];c._i=0;
+ const go=j=>{const i=Math.max(0,Math.min(n-1,j));c._i=i;tr.style.transform=`translateX(${-100*i}%)`;pv.disabled=i===0;nx.disabled=i===n-1;ds.forEach((d,k)=>d.setAttribute('aria-current',k===i));
+  sls.forEach((s,k)=>{s.setAttribute('aria-hidden',k!==i);s.classList.remove('play')});void sls[i].offsetWidth;sls[i].classList.add('play')};
+ pv.onclick=()=>go(c._i-1);nx.onclick=()=>go(c._i+1);ds.forEach(d=>d.onclick=()=>go(+d.dataset.i));
+ sls.forEach(s=>s.querySelector('.rp').onclick=()=>{s.classList.remove('play');void s.offsetWidth;s.classList.add('play')});
+ c.tabIndex=0;c.onkeydown=e=>{if(e.key==='ArrowRight')go(c._i+1);if(e.key==='ArrowLeft')go(c._i-1)};
+ let x0=null;const vp=c.querySelector('.vp');vp.addEventListener('pointerdown',e=>{x0=e.clientX});
+ vp.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(c._i+(dx<0?1:-1))});
+ c.closest('details').addEventListener('toggle',()=>go(c._i));
+ go(0)});
+setAnim(animOn);
+</script>
+</body></html>
